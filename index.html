@@ -448,6 +448,38 @@ html.na[data-th="e"] .intro>.say,html.na[data-th="e"] .intro>#pic,html.na[data-t
 html.na .mbar #btnStart{min-height:92px;font-size:40px;border-radius:20px;width:100%;border:0}
 @media (max-width:900px){.mcards,.mcards.two{grid-template-columns:minmax(0,1fr)}.mcard{display:grid;grid-template-columns:42% minmax(0,1fr);grid-template-rows:auto auto;align-items:center;padding:0;text-align:left;border-width:4px;border-radius:20px}.mcard .mpic{grid-row:1/3;height:100%;min-height:104px}.mcard b{margin:10px 12px 0;align-self:end}.mcard small{text-align:left;align-self:start;padding:2px 12px 10px}.mcard i{font-size:14px;padding:4px 10px;left:8px;top:8px}.mcard[aria-pressed="true"]{transform:none}.mbar{grid-template-columns:minmax(0,1fr)}.mgoal{justify-content:space-between}}
 @media (max-width:520px){.mchip{width:56px;height:56px;font-size:22px}.mchips{gap:6px}}
+/* 단계·안전·멈춤·점수 */
+.mtgt{margin:-6px 0 0;text-align:center;font:600 clamp(17px,1.4vw,21px)/1.4 var(--font);color:var(--text-2)}
+.mcards.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mcard.rec::after{content:'추천';position:absolute;right:12px;top:12px;font:800 16px var(--font);background:var(--r-bg);color:var(--r-t);padding:5px 12px;border-radius:99px}
+.msafe{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;background:var(--card);border:1.5px solid var(--soft);border-radius:18px;padding:12px 18px}
+.msafe.need{border-color:var(--r-bg);background:var(--note-bg)}
+.msk{font:800 18px var(--num);color:var(--text-2)}
+.msafe label{display:flex;align-items:center;gap:10px;font:700 clamp(17px,1.4vw,21px)/1.3 var(--font);cursor:pointer}
+.msafe input{width:32px;height:32px;flex:none;accent-color:var(--pick)}
+.controls .sitbtn{display:none}
+html.sitmode .controls .foot{display:none}
+html.sitmode .controls .sitbtn{display:flex;flex:1 1 auto;justify-content:center;font-size:34px;background:var(--pick);color:#fff;border:0;min-height:96px;border-radius:20px}
+html.sitmode .prog-s>span:first-child{visibility:hidden}
+.controls .stopbtn{display:none}
+html.na .controls .stopbtn{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15;font-size:20px;font-weight:800;background:var(--card);color:var(--text);border:3px solid #c9772e;border-radius:18px;min-width:120px}
+.pauseov{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(30,40,36,.55);padding:20px}
+.pauseov[hidden]{display:none}
+.pauseov .pbox{background:var(--card);color:var(--text);border-radius:26px;padding:clamp(22px,3vw,40px);max-width:760px;width:100%;display:flex;flex-direction:column;gap:16px;text-align:center}
+.pauseov h2{margin:0;font:800 clamp(30px,3.4vw,48px)/1.2 var(--num)}
+.pauseov p{margin:0;font:600 clamp(19px,1.7vw,24px)/1.5 var(--font)}
+.pauseov .row{justify-content:center;gap:14px;flex-wrap:wrap}
+.pauseov .btn{min-height:76px;font-size:24px;padding:0 26px}
+.pauseov.fall .pbox{border:6px solid #d0632b}
+.rscore{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;background:var(--note-bg);border-radius:20px;padding:14px 22px;margin:4px 0}
+.rscore .rs-k{font:800 22px var(--num);color:var(--text-2);margin-right:6px}
+.rscore .rs-v{font:800 clamp(56px,6vw,84px)/1 var(--num);color:var(--pick,#2f6b57);font-variant-numeric:tabular-nums}
+.rscore .rs-u{font:800 26px var(--num)}
+.rscore .rs-w{font:700 clamp(20px,1.8vw,26px) var(--font);margin-left:12px}
+.rp td.sg{background:#dcefe5;color:#145536;font-weight:700}.rp td.sy{background:#fbf0c9;color:#6f5300;font-weight:700}.rp td.sr{background:#fbe0bd;color:#8a4a06;font-weight:700}
+.tlform select{font:600 19px var(--font);padding:8px 10px;border:2px solid var(--edge);border-radius:12px;background:var(--card);color:var(--text)}
+@media (max-width:1100px){.mcards.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.mcards.four{grid-template-columns:minmax(0,1fr)}}
 html.na:not([data-mood="dawn"]) .guide{background:var(--card);color:var(--text);border:2px solid var(--pick)}
 html.na #paceNumRow .gstep{min-width:60px;min-height:60px;font-size:34px;border:1.5px solid var(--edge)}
 html.na #paceNum{display:flex;align-items:center;justify-content:center;width:3.4em;min-height:60px;font-size:36px;line-height:1;border:1.5px solid var(--edge)}
@@ -1037,7 +1069,13 @@ html.tv :focus-visible{outline-width:8px;outline-offset:4px}
     <button class="btn foot l" id="btnL">왼발</button>
     <button class="btn foot r" id="btnR">오른발</button>
     <div class="tvhint" aria-hidden="true">리모컨 <b>뒤로</b> 버튼을 누르면 오늘 걷기를 마쳐요</div>
+    <button class="btn sitbtn" id="btnSit">일어섰어요</button>
+    <button class="btn stopbtn" id="btnStop">어지러우면<br>멈춤</button>
     <button class="btn end" id="btnEnd">마치기</button>
+  </div>
+  <div class="pauseov" id="pauseOv" hidden role="alertdialog" aria-modal="true" aria-labelledby="pauseT">
+    <div class="pbox"><h2 id="pauseT">잠시 멈췄어요</h2><p id="pauseP">그 자리에 서 있거나 의자에 앉아 숨을 고르세요. 괜찮아지면 이어서 걸어요.</p>
+      <div class="row"><button class="btn go" id="btnResume">괜찮아요, 이어서 하기</button><button class="btn" id="btnPauseEnd">오늘은 마치기</button></div></div>
   </div>
 </section>
 
@@ -1046,6 +1084,7 @@ html.tv :focus-visible{outline-width:8px;outline-offset:4px}
   <div class="result-in">
     <p class="done-tag" id="rTag">목표 달성</p>
     <h2 id="rTitle"></h2>
+    <div class="rscore" id="rScore" hidden><span class="rs-k">오늘 점수</span><span class="rs-v" id="rScoreV">0</span><span class="rs-u">점</span><span class="rs-w" id="rScoreW"></span></div>
     <p class="lede" id="rLede"></p>
     <div class="tiles" id="rTiles"></div>
     <div class="box">
@@ -1168,7 +1207,8 @@ function cycle(f){ const ts=S.times[f], iv=[]; for(let i=1;i<ts.length;i++){ con
 function saveSession(){
   if(S.source==='replay'||!S.sid||S.steps===0) return;
   const d=dayStr(new Date(S.sid)); (LOG.days[d]=LOG.days[d]||{sessions:{}});
-  LOG.days[d].sessions[S.sid]={at:S.sid,steps:S.steps,sec:Math.round(S.activeSec),bottles:S.bottles,kinds:Object.assign({},S.kinds),left:S.left,right:S.right,cL:cycle('L'),cR:cycle('R'),est:S.est,goal:S.goal};
+  LOG.days[d].sessions[S.sid]=S.sit?{at:S.sid,steps:0,reps:S.steps,mode:'sit',score:dayScore(),sec:Math.round(S.activeSec),bottles:S.bottles,kinds:Object.assign({},S.kinds),left:0,right:0,cL:null,cR:null,est:0,goal:S.goal}
+    :{at:S.sid,steps:S.steps,sec:Math.round(S.activeSec),bottles:S.bottles,kinds:Object.assign({},S.kinds),left:S.left,right:S.right,cL:cycle('L'),cR:cycle('R'),est:S.est,goal:S.goal,mode:TC.active?'turn':'straight',score:NEWART?dayScore():undefined};
   saveLog(); queuePush();
 }
 let saveTimer=null; function scheduleSave(){ clearTimeout(saveTimer); saveTimer=setTimeout(saveSession,800); }
@@ -1310,7 +1350,13 @@ function route(){
 addEventListener('hashchange',()=>{ const h=(location.hash||'').slice(1); if(VIEWS.includes(h)&&h!==curView){ curView=h; if(S.screen==='site') route(); } });
 $$('.nav a, .brand').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); openView(a.dataset.v); }));
 { const h=(location.hash||'').slice(1); if(VIEWS.includes(h)) curView=h; }
-function show(name){ if(name==='site'&&NEWART) setTimeout(renderWardrobe,0);
+let fallNag=null;
+function showPause(kind){ if(!NEWART||S.screen!=='game') return; S.paused=true; (S.gaps=S.gaps||[]).push(performance.now()/1000); const ov=$('#pauseOv'); ov.hidden=false; ov.classList.toggle('fall',kind==='fall');
+  if(kind==='fall'){ $('#pauseT').textContent='괜찮으세요?'; $('#pauseP').innerHTML='넘어진 것처럼 큰 충격이 감지됐어요.<br><b>다쳤거나 일어나기 힘들면 움직이지 말고 보호자를 불러 주세요.</b>'; const say=()=>speak('괜찮으세요? 일어나기 힘드시면, 움직이지 말고 보호자를 불러 주세요.'); say(); clearInterval(fallNag); fallNag=setInterval(()=>{ if($('#pauseOv').hidden) return clearInterval(fallNag); say(); },12000); }
+  else { $('#pauseT').textContent='잠시 멈췄어요'; $('#pauseP').textContent='그 자리에 서 있거나 의자에 앉아 숨을 고르세요. 어지러움이 계속되면 오늘은 마쳐요.'; speak('잠시 멈췄어요. 천천히 숨을 고르세요.'); }
+  setTimeout(()=>$('#btnResume').focus(),50); }
+function hidePause(){ clearInterval(fallNag); const ov=$('#pauseOv'); if(ov) ov.hidden=true; S.paused=false; S.lastT=null; }
+function show(name){ if(name==='site'&&NEWART) setTimeout(renderWardrobe,0); if(name!=='game'&&NEWART&&typeof hidePause==='function'&&$('#pauseOv')) hidePause();
   S.screen=name;
   $('#scrSite').hidden = name!=='site';
   $('#scrGame').hidden = name!=='game';
@@ -1320,11 +1366,13 @@ function show(name){ if(name==='site'&&NEWART) setTimeout(renderWardrobe,0);
   if(name==='site'){ restoreGoal(); route(); renderGive(); }
 }
 function resetSession(source){
-  Object.assign(S,{source, saved:0, steps:0, left:0, right:0, bottles:0, kinds:{}, est:0, nextFoot:'L', times:{L:[],R:[]}, activeSec:0, lastT:null, completed:false, breaks:0, timeDone:false, sid:Date.now()});
+  Object.assign(S,{source, sit:NEWART&&sitMode, paused:false, gaps:[], saved:0, steps:0, left:0, right:0, bottles:0, kinds:{}, est:0, nextFoot:'L', times:{L:[],R:[]}, activeSec:0, lastT:null, completed:false, breaks:0, timeDone:false, sid:Date.now()});
   turtle.x=0; turtle.target=0; clarityShown=0; lifts=[];
   TC.active=pendingTurn; pendingTurn=false; TC.log=[]; TC.turnStartT=null; TC.heading=0; footFlash.L=footFlash.R=0;
   $('#notice').hidden=true; $('#lost').hidden=true; $('#side').innerHTML='';
   $('#hGoal').textContent=S.goal;
+  if(NEWART){ document.documentElement.classList.toggle('sitmode',S.sit); const k=$('#scrGame .info .big .k'); if(k) k.textContent=S.sit?'일어서기':'걸음 수'; const u=$('#hLeft').nextSibling; if(u&&u.nodeType===3) u.textContent=S.sit?'번':'걸음'; hidePause();
+    if(S.sit) setTimeout(()=>{ notify('의자 앞에서 시작해요','천천히 앉았다가 일어설 때마다 "일어섰어요"를 눌러요',true,6000); speak('튼튼한 의자 앞에 서 주세요. 천천히 앉았다가, 다시 일어설 때마다 일어섰어요 단추를 눌러 주세요.'); },400); }
   updateHud(); setConn(); seenHarm=new Set(); setTimeout(announceHarm,1200);
 }
 function phonesOn(){ return phone.conns.filter(c=>c.open).length; }
@@ -1356,7 +1404,7 @@ function notify(main,sub='',good=false,ms=2600){
 // ── 걸음 1회 (버튼·스페이스바·휴대폰·커프·재생이 모두 이 함수를 부름) ──
 // est=true: 휴대폰 한 대일 때 반대 발을 추정해 더하는 걸음(좌우 기록에는 넣지 않음)
 function step(foot, tData, est){
-  if(S.screen!=='game') return;
+  if(S.screen!=='game'||S.paused) return;
   if(est){ S.steps++; S.est++; turtle.target=S.steps*STEP_PX; afterStep(); return; }
   if(foot!=='L'&&foot!=='R') foot=S.nextFoot;
   S.nextFoot = foot==='L'?'R':'L';
@@ -1367,12 +1415,13 @@ function step(foot, tData, est){
   S.times[foot].push(t);
   turtle.target = S.steps*STEP_PX;
   stepSound(foot); flashFoot(foot); footFlash[foot]=performance.now();
-  if(S.steps===1) speak(`좋아요. 그럼, ${tWith()} 천천히 출발해 볼까요.`);
+  if(S.steps===1&&!S.sit) speak(`좋아요. 그럼, ${tWith()} 천천히 출발해 볼까요.`);
   afterStep();
 }
 function afterStep(){
   courseOnStep(); checkLevelUp();
-  if(S.steps%MILE===0 && S.steps<S.goal){
+  if(S.sit){ if(S.steps<S.goal&&S.steps%5===0){ const C=['다리에 힘이 붙고 있어요!','아주 안정적이에요!','천천히, 지금처럼요!'], c=C[(S.steps/5-1)%C.length]; notify(`${S.steps}번 일어섰어요`,c,true); speak(`${S.steps}번 일어섰어요! ${c}`); } else if(S.steps<S.goal) speak(`${S.steps}번.`); }
+  else if(S.steps%MILE===0 && S.steps<S.goal){
     if(NEWART){ const rem=S.goal-S.steps, CHEER=['힘차게 잘 걷고 계세요!','발걸음이 아주 좋아요!','하천이 점점 맑아지고 있어요!','이 박자 그대로 가 볼까요?','남생이도 신이 났어요!'], c=CHEER[(S.steps/MILE-1)%CHEER.length];
       if(rem===20){ notify(`${S.steps}걸음 걸었어요`,'목표까지 20걸음 남았어요',true); if(musicMode!=='melody') sfx.mile(); speak(`와, ${S.steps}걸음이에요! 이제 20걸음만 더 가면 목표예요. 힘내세요!`); }
       else { notify(`${S.steps}걸음 걸었어요`,c,true); if(musicMode!=='melody') sfx.mile(); speak(`와, 벌써 ${S.steps}걸음이에요! ${c}`); } }
@@ -1881,7 +1930,7 @@ function drawScene(g,W,H,dpr,st){
     for(let n=m0;;n++){ const mx=n*MILE*STEP_PX-cam; if(mx>VW+70) break; if(mx<-70) continue;
       g.fillStyle=L.post; g.fillRect(mx-2.5,262,5,34);
       g.fillStyle=L.sign; g.fillRect(mx-38,262,76,26); g.strokeStyle=L.signInk; g.lineWidth=2; g.strokeRect(mx-38,262,76,26);
-      g.fillStyle=L.signInk; g.font='700 15px "Nanum Gothic", sans-serif'; g.textAlign='center'; g.fillText(n*MILE+'걸음',mx,280); g.textAlign='left'; } }
+      g.fillStyle=L.signInk; g.font='700 15px "Nanum Gothic", sans-serif'; g.textAlign='center'; g.fillText(n*MILE+(S.sit?'번':'걸음'),mx,280); g.textAlign='left'; } }
   if(st.lifts){ const now=performance.now()/1000;
     lifts=lifts.filter(p=>{ const u=(now-p.t0)/1.2; if(u>=1) return false; g.globalAlpha=1-u; const ty2=p.type||'bottle'; if(!(NA&&artOn(ty2)&&drawArtItem(g,ty2,p.x,p.y-u*70,1.15,0,a))) drawItem(g,ty2,p.x,p.y-u*70,1.15,L.bottle,0); g.globalAlpha=1; return true; }); }
   if(m==='day'&&!NA) grain(g,VW,.16);
@@ -2039,16 +2088,28 @@ function updateNextCue(){ const cf=cueFoot(); $('#btnL').classList.toggle('next'
 let TURN_COURSE=[{t:'S',n:6},{t:'T',dir:-1,n:4},{t:'S',n:6},{t:'T',dir:1,n:4},{t:'S',n:4}];
 // 시안: 방향 전환 길도 고른 목표 걸음 수만큼. 6걸음 곧게 → 반 바퀴(4걸음)를 왼쪽·오른쪽 번갈아 되풀이하고, 남은 걸음은 마지막 곧은 길로
 function buildTurnCourse(G){ G=Math.max(10,Math.round(G)); if(G<14){ const a=Math.floor((G-4)/2); return [{t:'S',n:a},{t:'T',dir:-1,n:4},{t:'S',n:G-4-a}]; }
-  const out=[]; let left=G, dir=-1;
-  for(;;){ if(left<=10){ out.push({t:'S',n:left}); break; } out.push({t:'S',n:6}); left-=6; if(left<=5){ out[out.length-1].n+=left; break; } out.push({t:'T',dir,n:4}); left-=4; dir=-dir; }
+  // 곧은 구간 길이를 섞어서(짧게·길게) 가끔씩만 돌게 함: 8 → 14 → 10 → 18 → 12 걸음 …
+  const STR=[8,14,10,18,12], out=[]; let left=G, dir=-1, i=0;
+  for(;;){ const L=STR[i++%STR.length]; if(left<=L+6){ out.push({t:'S',n:left}); break; } out.push({t:'S',n:L}); left-=L; out.push({t:'T',dir,n:4}); left-=4; dir=-dir; }
   return out; }
-function turnHelp(){ const C=NEWART?buildTurnCourse(S.goal):TURN_COURSE, nT=C.filter(c=>c.t==='T').length; return NEWART?`목표 ${C.reduce((a,c)=>a+c.n,0)}걸음 동안 곧게 6걸음 걷고 반 바퀴씩 ${nT}번(왼쪽·오른쪽 번갈아) 돌아요. 돌 때는 목소리로 안내해요.`:'6걸음 → 왼쪽 반 바퀴 → 6걸음 → 오른쪽 반 바퀴 → 4걸음. 돌 때는 목소리로 안내해요.'; }
+function turnHelp(){ const C=NEWART?buildTurnCourse(S.goal):TURN_COURSE, nT=C.filter(c=>c.t==='T').length; return NEWART?`목표 ${C.reduce((a,c)=>a+c.n,0)}걸음 동안 짧고 긴 곧은 길을 걷다가 가끔 반 바퀴씩, 모두 ${nT}번(왼쪽·오른쪽 번갈아) 돌아요. 돌 때는 목소리로 안내해요.`:'6걸음 → 왼쪽 반 바퀴 → 6걸음 → 오른쪽 반 바퀴 → 4걸음. 돌 때는 목소리로 안내해요.'; }
 const TC={active:false,log:[],turnStartT:null,heading:0,path:null};
 let course='straight', pendingTurn=false, userGoal=null;
+// 시안: 1단계 앉았다 일어서기. 횟수는 단추(리모컨)로 세고, 걸음 기록(보고서·레벨)에는 더하지 않음
+let sitMode=false, sitGoal=10; try{ sitMode=NEWART&&localStorage.getItem('riverstep:sit')==='1'; const g=+localStorage.getItem('riverstep:sitgoal'); if([5,10,15,20].includes(g)) sitGoal=g; }catch(e){}
+function setSit(on){ sitMode=!!on; try{ localStorage.setItem('riverstep:sit',sitMode?'1':'0'); }catch(e){} }
+// 오늘 점수(어르신용 숫자 하나): 목표 달성 50 + 박자 고르기 30 + 좌우 보행 주기 대칭 20 → 잴 수 있는 것만으로 100점 환산
+function rhythmCV(){ const T=[...S.times.L,...S.times.R].sort((a,b)=>a-b), d=[]; const G=S.gaps||[]; for(let i=1;i<T.length;i++){ const x=T[i]-T[i-1]; if(x>.25&&x<=3&&!G.some(g=>g>T[i-1]&&g<T[i])) d.push(x); }   /* 멈춤 화면을 걸친 간격은 빼고 셈 */ if(d.length<6) return null; const m=d.reduce((a,c)=>a+c,0)/d.length, v=d.reduce((a,c)=>a+(c-m)*(c-m),0)/d.length; return Math.sqrt(v)/m; }
+function rhythmScore(){ const cv=rhythmCV(); return cv==null?null:Math.round(100*Math.max(0,Math.min(1,1-(cv-.08)/.32))); }
+function dayScore(){ let got=0, max=0; got+=50*Math.min(1,S.steps/Math.max(1,S.goal)); max+=50;
+  const r=rhythmScore(); if(r!=null){ got+=30*r/100; max+=30; }
+  if(!S.sit){ const cL=cycle('L'), cR=cycle('R'); if(cL!=null&&cR!=null){ const q=Math.min(cL,cR)/Math.max(cL,cR); got+=20*Math.max(0,Math.min(1,(q-.8)/.18)); max+=20; } }
+  return Math.round(got/max*100); }
+function scoreWord(n){ return n>=90?'아주 잘하셨어요':n>=70?'잘하셨어요':n>=50?'좋아요, 조금씩 늘려 봐요':'오늘도 해낸 것만으로 충분해요'; }
 function courseSteps(){ return TURN_COURSE.reduce((a,c)=>a+c.n,0); }
 function segRanges(){ let k=0; return TURN_COURSE.map(c=>{ const r={...c,k0:k,k1:k+c.n}; k+=c.n; return r; }); }
 function turnSegOfStep(k){ const R=segRanges(); for(let i=0;i<R.length;i++){ if(k>R[i].k0&&k<=R[i].k1) return R[i].t==='T'?i:-1; } return -1; }
-function applyCourseGoal(){ if(course==='turn'&&$('#guardChk').checked){ userGoal=S.goal; if(NEWART){ TURN_COURSE=buildTurnCourse(S.goal); TC.path=null; } S.goal=courseSteps(); pendingTurn=true; } }
+function applyCourseGoal(){ if(NEWART&&sitMode){ userGoal=S.goal; S.goal=sitGoal; return; } if(course==='turn'&&$('#guardChk').checked){ userGoal=S.goal; if(NEWART){ TURN_COURSE=buildTurnCourse(S.goal); TC.path=null; } S.goal=courseSteps(); pendingTurn=true; } }
 function restoreGoal(){ if(userGoal!=null){ S.goal=userGoal; userGoal=null; } }
 function courseOnStep(){
   if(!TC.active) return;
@@ -2167,7 +2228,8 @@ function drawTurnScene(g,W,H,dpr,st){
   if(cam.on){ g.strokeStyle=edgeC; g.lineWidth=3; g.strokeRect(Lr.x,Lr.y,Lr.w,Lr.h); }
 }
 $('#guardChk').addEventListener('change',()=>{ renderCourse(); });
-$('#courseSeg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b||b.disabled) return; course=b.dataset.course; renderCourse(); });
+$('#courseSeg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b||b.disabled) return; course=b.dataset.course; if(NEWART) try{ localStorage.setItem('riverstep:course',course); }catch(e){} renderCourse(); });
+if(NEWART) try{ const c0=localStorage.getItem('riverstep:course'); if(c0==='turn'||c0==='straight') course=c0; }catch(e){} if(NEWART) setTimeout(renderCourse,0);
 function renderCourse(){ $$('#courseSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.course===course))); $('#turnBox').hidden=course!=='turn'; if(NEWART) $('#courseHelp').textContent=turnHelp(); }
 if(NEWART) ['click','input'].forEach(ev=>document.addEventListener(ev,()=>setTimeout(()=>{ const ch=$('#courseHelp'); if(ch&&S.screen!=='game') ch.textContent=turnHelp(); },0)));
 
@@ -2393,7 +2455,9 @@ function onPhoneData(c,m){
     if(S.screen==='game'&&S.source!=='replay'){ S.source='phone'; setConn(); $('#lost').hidden=true; }
     return; }
   if(m.type==='sleep'){ if(S.screen==='game') notify('휴대폰 화면이 꺼졌어요','휴대폰 화면을 다시 켜면 이어서 세요'); return; }
+  if(m.type==='fall'){ if(NEWART&&S.screen==='game') showPause('fall'); return; }
   if(m.type==='step'&&typeof m.count==='number'){
+    if(S.sit&&S.screen==='game'){ c.last=m.count; return; }
     if(m.foot) c.foot=m.foot==='R'?'R':'L';
     const d = c.last===null ? 1 : m.count-c.last; c.last=m.count;
     if(d<=0||d>20) return;
@@ -2502,9 +2566,14 @@ document.addEventListener('visibilitychange',()=>{
 });
 function spDim(on){ $('#spDimLayer').hidden=!on; $('#spDimCount').textContent=String(sp.count); if(on) keepAwake(); }
 { let lastTap=0; document.addEventListener('pointerup',e=>{ if($('#spDimLayer').hidden||!e.target.closest('#spDimLayer')) return; const n=Date.now(); if(n-lastTap<450){ spDim(false); lastTap=0; } else lastTap=n; }); }
+const FALL={ff0:null,imp:null,buf:[],sent:0};
 function onMotion(e){
   const a=e.accelerationIncludingGravity; if(!a||a.x==null) return;
-  sp.det.push(e.timeStamp/1000, Math.hypot(a.x,a.y,a.z));
+  const t=e.timeStamp/1000, g=Math.hypot(a.x,a.y,a.z); sp.det.push(t, g);
+  if(!NEWART) return;
+  if(g<4.4){ if(FALL.ff0==null) FALL.ff0=t; } else { if(FALL.ff0!=null&&t-FALL.ff0>=.12&&g>29.4&&FALL.imp==null){ FALL.imp=t; FALL.buf=[]; } if(g>=4.4&&FALL.ff0!=null&&t-FALL.ff0>.8) FALL.ff0=null; }
+  if(FALL.imp!=null&&t-FALL.imp>.4){ FALL.buf.push(g); if(t-FALL.imp>2.4){ const m=FALL.buf.reduce((x,y)=>x+y,0)/FALL.buf.length, sd=Math.sqrt(FALL.buf.reduce((x,y)=>x+(y-m)*(y-m),0)/FALL.buf.length);
+      if(sd<1.2&&t-FALL.sent>10){ FALL.sent=t; spSend({type:'fall',t}); spState('넘어진 것 같은 충격이 감지되어 TV에 알렸어요.',true); } FALL.imp=null; FALL.ff0=null; } }
 }
 async function spStart(){
   spState('준비하고 있어요.');
@@ -2612,6 +2681,11 @@ function showResult(){
   $('#rTiles').innerHTML= tile('걸음 수',S.steps,'걸음',S.est?`그중 ${S.est}걸음은 반대 발 추정`:`목표 ${S.goal}걸음`)+
     tile('운동 시간',fmtKo(S.activeSec),'','30초 넘게 멈춘 시간은 빼고 셈')+
     tile('평균 보행 주기',avg!=null?avg.toFixed(2):'—',avg!=null?'초':'','같은 발이 다시 닿기까지')+ tile('주운 쓰레기',S.bottles,'개',Object.keys(ITEM).filter(k=>S.kinds[k]).map(k=>`${ITEM[k].name} ${S.kinds[k]}`).join(' · '));
+  if(NEWART){ const sc=dayScore(), rs=rhythmScore(); $('#rScore').hidden=false; $('#rScoreV').textContent=sc; $('#rScoreW').textContent=scoreWord(sc);
+    if(rs!=null) $('#rTiles').insertAdjacentHTML('beforeend',tile('박자 고르기',rs,'점','걸음 간격이 고를수록 높아요 · 균형 참고용'));
+    if(S.sit){ $('#rTitle').textContent=`오늘 ${S.steps}번 일어섰어요`; $('#rLede').textContent=S.steps>=S.goal?`목표 ${S.goal}번을 해냈어요. 다리 힘이 붙으면 2단계 제자리 걷기로 넘어가요.`:`목표 ${S.goal}번 중 ${S.steps}번 했어요. 다음에 이어서 해요.`;
+      $('#rTiles').innerHTML=tile('일어서기',S.steps,'번',`목표 ${S.goal}번`)+tile('운동 시간',fmtKo(S.activeSec),'','30초 넘게 멈춘 시간은 빼고 셈')+(rs!=null?tile('박자 고르기',rs,'점','일어서는 간격이 고를수록 높아요'):''); } }
+  $('#rBarL').closest('.box').hidden=!!S.sit; $('#rEcoT').closest('section').hidden=!!S.sit;   // 앉았다 일어서기는 거리·걸음으로 바꾸지 않음
   renderResultEco(tile);
   const mx=Math.max(1,S.left,S.right);
   $('#rBarL').style.width=(S.left/mx*100)+'%'; $('#rBarR').style.width=(S.right/mx*100)+'%';
@@ -2698,10 +2772,11 @@ function clearSampleLog(){ for(const d of Object.keys(LOG.days)){ for(const k of
 // ── 치료사와 공유 ───────────────────────────────────
 let shareDays=7;
 function buildReport(n){
-  const days=lastDays(n||shareDays), rows=days.map(d=>dayTotals(d)).filter(t=>t&&t.steps>0);
+  const days=lastDays(n||shareDays), rows=days.map(d=>dayTotals(d)).filter(t=>t&&(t.steps>0||Object.values(LOG.days[t.date].sessions).some(x=>x.reps)));
   return {v:1, nick:($('#nick').value||'').trim().slice(0,20), from:days[0], to:days[days.length-1], made:dayStr(new Date()),
     rows:rows.map(r=>{ const ss=Object.values(LOG.days[r.date].sessions), g=ss.filter(x=>x.goal>0), at=ss.map(x=>x.at).filter(x=>x>1e9).sort((a,b)=>a-b)[0], dt=at?new Date(at):null;
-      return [r.date,r.steps,r.sec,r.cL!=null?+r.cL.toFixed(2):null,r.cR!=null?+r.cR.toFixed(2):null,r.bottles,r.sample?1:0,r.left,r.right,g.length?(g.some(x=>x.steps>=x.goal)?1:0):null,dt?dt.getHours()*60+dt.getMinutes():null]; }), days:days.length};
+      const sc=ss.filter(x=>x.score!=null), reps=ss.reduce((a,x)=>a+(x.reps||0),0), md=[...new Set(ss.map(x=>x.mode).filter(Boolean))].join('+');
+      return [r.date,r.steps,r.sec,r.cL!=null?+r.cL.toFixed(2):null,r.cR!=null?+r.cR.toFixed(2):null,r.bottles,r.sample?1:0,r.left,r.right,g.length?(g.some(x=>x.steps>=x.goal)?1:0):null,dt?dt.getHours()*60+dt.getMinutes():null,sc.length?Math.round(sc.reduce((a,x)=>a+x.score,0)/sc.length):null,reps,md]; }), days:days.length};
 }
 function reportHTML(R){
   if(NEWART) return reportHTML2(R);
@@ -2728,9 +2803,10 @@ function reportHTML2(R){
   const tile=(k,v,u,sub)=>`<div><span>${k}</span><b>${v}<i>${u||''}</i></b><em>${sub||''}</em></div>`;
   let h=`<div class="rp"><div class="rph"><div><small>RIVERSTEP</small><h3>보행 재활 보고서</h3></div><dl><dt>사용자</dt><dd>${R.nick?esc(R.nick):'(별칭 없음)'}</dd><dt>기간</dt><dd>${esc(md(R.from))} – ${esc(md(R.to))}</dd><dt>만든 날</dt><dd>${esc(R.made)}</dd></dl></div>`;
   if(rows.some(r=>r[6])) h+='<p class="rpx">예시 기록이 섞여 있어요(실제로 걸은 값이 아님).</p>';
-  h+='<h4>요약</h4><div class="rpt">'+tile('운동한 날',n,` / ${dl.length}일`,`운동 시간 ${fmtKo(sec)}`)+tile('걸음 합계',steps.toLocaleString(),'보',`하루 평균 ${n?Math.round(steps/n):0}보`)
+  const scs=rows.filter(r=>r[11]!=null), scAvg=scs.length?Math.round(scs.reduce((a,r)=>a+r[11],0)/scs.length):null;
+  h+='<h4>요약</h4><div class="rpt">'+tile('분속수 (1분 걸음 수)',cad??'—',cad?'보/분':'','운동 시간 기준 평균')+tile('운동한 날',n,` / ${dl.length}일`,`운동 시간 ${fmtKo(sec)}`)+tile('걸음 합계',steps.toLocaleString(),'보',`하루 평균 ${n?Math.round(steps/n):0}보`)
     +tile('좌우 걸음 차이(마지막 날)',dL?dL.v.toFixed(1):'—',dL?'%':'',(dF&&dL&&dF!==dL)?`첫날 ${dF.v.toFixed(1)}%에서 ${Math.abs(dL.v-dF.v).toFixed(1)}%p ${dL.v<dF.v?'줄어듦':'늘어남'}`:'')
-    +tile('목표 달성',gl.length?gm:'—',gl.length?` / ${gl.length}일`:'',gl.length?'':'목표 기록 없음')+tile('걷는 속도',cad??'—',cad?'보/분':'','운동 시간 기준 평균')+'</div>';
+    +tile('목표 달성',gl.length?gm:'—',gl.length?` / ${gl.length}일`:'',gl.length?'':'목표 기록 없음')+tile('평균 점수',scAvg??'—',scAvg!=null?'점':'','어르신 화면의 오늘 점수 평균')+'</div>';
   // 그래프
   const W=520,H=230,L=38,B=28,T=18,pw=W-L-12,ph=H-B-T, N=dl.length, bw=Math.max(6,Math.min(46,pw/N*.6)), xs=i=>L+pw*(i+.5)/N, lab=i=>N<=7?wk(dl[i]):((N<=14||i%3===0)?md(dl[i]).replace(/^0/,''):'');
   const mx=Math.max(10,...rows.map(r=>r[1])), top=Math.ceil(mx/100)*100||100, ys=v=>T+ph*(1-v/top);
@@ -2752,10 +2828,10 @@ function reportHTML2(R){
   h+=`<h4>하루별 변화</h4><div class="rpc"><figure><figcaption><b>걸음 수 (왼발 + 오른발)</b><span><i style="background:#0f6f6c"></i>왼발 <i style="background:#6b5bb0"></i>오른발</span></figcaption>${a}</figure><figure><figcaption><b>좌우 걸음 차이 (%)</b><span>|왼 − 오| ÷ 평균. 낮을수록 양발이 고르게 걸었어요.</span></figcaption>${pts.length?b:'<p class="rpe">왼발·오른발을 따로 센 기록이 없어요.</p>'}</figure></div>`;
   // 기록 표
   h+='<h4>날짜별 기록</h4>';
-  if(n){ h+='<div style="overflow-x:auto"><table><thead><tr><th>날짜</th><th>요일</th><th>시작</th><th>운동 시간</th><th>걸음</th><th>왼 · 오</th><th>좌우 차이</th><th>속도(보/분)</th><th>보행 주기 왼/오(초)</th><th>목표</th></tr></thead><tbody>';
-    dl.forEach(d=>{ const r=by[d]; if(!r){ if(N<=14) h+=`<tr class="off"><td>${md(d)}</td><td>${wk(d)}</td><td colspan="7">—</td><td><mark class="m0">미실시</mark></td></tr>`; return; }
+  if(n){ h+='<div style="overflow-x:auto"><table><thead><tr><th>날짜</th><th>요일</th><th>시작</th><th>운동 시간</th><th>걸음</th><th>왼 · 오</th><th>좌우 차이</th><th>속도(보/분)</th><th>보행 주기 왼/오(초)</th><th>점수</th><th>단계</th><th>목표</th></tr></thead><tbody>';
+    dl.forEach(d=>{ const r=by[d]; if(!r){ if(N<=14) h+=`<tr class="off"><td>${md(d)}</td><td>${wk(d)}</td><td colspan="9">—</td><td><mark class="m0">미실시</mark></td></tr>`; return; }
       const v=diff(r), st=r[10]!=null?`${Math.floor(r[10]/60)}:${String(r[10]%60).padStart(2,'0')}`:'—', w=worst&&worst.d===d&&dfs.length>2&&v>15;
-      h+=`<tr${w?' class="hl"':''}><td>${md(d)}${r[6]?' (예시)':''}</td><td>${wk(d)}</td><td>${st}</td><td>${fmtKo(r[2])}</td><td>${r[1]}</td><td>${r[7]??'—'} · ${r[8]??'—'}</td><td>${v!=null?v.toFixed(1)+'%':'—'}</td><td>${r[2]>=60?Math.round(r[1]/(r[2]/60)):'—'}</td><td>${r[3]??'—'} / ${r[4]??'—'}</td><td>${r[9]==null?'—':r[9]?'<mark class="m1">달성</mark>':'<mark class="m2">미달</mark>'}</td></tr>`; });
+      h+=`<tr${w?' class="hl"':''}><td>${md(d)}${r[6]?' (예시)':''}</td><td>${wk(d)}</td><td>${st}</td><td>${fmtKo(r[2])}</td><td>${r[1]}</td><td>${r[7]??'—'} · ${r[8]??'—'}</td><td${v!=null?` class="${v<=10?'sg':v<=20?'sy':'sr'}"`:''}>${v!=null?v.toFixed(1)+'%':'—'}</td><td>${r[2]>=60?Math.round(r[1]/(r[2]/60)):'—'}</td><td>${r[3]??'—'} / ${r[4]??'—'}</td><td>${r[11]??'—'}</td><td>${(r[13]||'').replace('sit','일어서기'+(r[12]?` ${r[12]}번`:'')).replace('straight','제자리').replace('turn','방향 전환')||'—'}</td><td>${r[9]==null?'—':r[9]?'<mark class="m1">달성</mark>':'<mark class="m2">미달</mark>'}</td></tr>`; });
     h+='</tbody></table></div>'; } else h+='<p class="rpe">이 기간에는 기록이 없어요.</p>';
   // 자동 관찰
   const ob=[]; if(worst&&dfs.length>2&&worst.v>15) ob.push(['확인 필요',`${md(worst.d)}(${wk(worst.d)}) 좌우 걸음 차이가 ${worst.v.toFixed(1)}%로 이 기간에 가장 컸습니다.`,1]);
@@ -2763,14 +2839,14 @@ function reportHTML2(R){
   if(dF&&dL&&dF!==dL) ob.push(['변화',`좌우 걸음 차이가 ${dF.v.toFixed(1)}%에서 ${dL.v.toFixed(1)}%로 ${dL.v<dF.v?'줄었습니다':'늘었습니다'}.`,0]);
   if(n>1){ const f=rows[0], l=rows[n-1]; ob.push(['변화',`하루 걸음이 ${md(f[0])} ${f[1]}보에서 ${md(l[0])} ${l[1]}보로 ${l[1]>=f[1]?'늘었습니다':'줄었습니다'}.`,0]); }
   if(ob.length) h+='<h4>자동 관찰</h4><p class="rps">기기가 숫자에서 찾은 변화입니다. 진단이 아니며, 판단은 치료사가 합니다.</p>'+ob.map(o=>`<p class="rpo${o[2]?' w':''}"><b>${o[0]}</b>${o[1]}</p>`).join('');
-  return h+'<p class="rpf">RiverStep은 집에서 하는 보행 재활 운동을 안내하고 걸음과 좌우 차이를 재서 기록하는 시제품입니다. 이 보고서는 진단이 아닙니다.<br>좌우 걸음 차이는 왼발·오른발 걸음 수로, 보행 주기는 같은 발이 다시 닿기까지의 평균 시간으로 계산했습니다. 영상과 위치 정보는 저장하지 않습니다.</p></div>';
+  return h+'<p class="rpf">RiverStep은 집에서 하는 보행 재활 운동을 안내하고 걸음과 좌우 차이를 재서 기록하는 시제품입니다. 이 보고서는 진단이 아닙니다.<br>좌우 걸음 차이는 왼발·오른발 걸음 수로, 보행 주기는 같은 발이 다시 닿기까지의 평균 시간으로 계산했습니다. 좌우 차이 색(10% 이내 초록, 20% 이내 노랑, 그 이상 주황)은 시제품의 임시 기준이라 치료사가 판단해 주세요. 점수는 목표 달성·박자 고르기·좌우 대칭을 합친 참고값입니다. 영상과 위치 정보는 저장하지 않습니다.</p></div>';
 }
 // ── 시안: 치료사와 바로 연결(양방향). TV에 뜬 번호를 치료사가 넣으면 기록을 바로 보고, 다음 목표·메모를 TV로 보내 줌 ──
 // 두 기기가 직접 주고받음(휴대폰 센서 연결과 같은 방식). 서버에 기록을 저장하지 않으므로, 두 화면이 같은 때에 켜져 있어야 함
-const TL={peer:null,code:null,conns:[]};
+const TL={peer:null,code:null,conns:[]}; const STAGE_NAME={sit:'1단계 앉았다 일어서기',straight:'2단계 제자리 걷기',turn:'3단계 방향 전환'};
 function tlPlans(){ try{ return JSON.parse(localStorage.getItem('riverstep:tplan')||'[]'); }catch(e){ return []; } }
-function tlRender(){ const L=tlPlans(), el=$('#tlNotes'); if(el) el.innerHTML=L.length?L.slice().reverse().map(x=>`<div class="tln"><small>${esc(fmtWhen(new Date(x.at).toISOString()))}</small>${x.goal?`<b>다음 목표 ${x.goal}걸음</b>`:''}${x.memo?`<p>${esc(x.memo)}</p>`:''}</div>`).join(''):'<p class="small">아직 받은 것이 없어요.</p>';
-  const hn=$('#homeNote'), last=L[L.length-1]; if(hn){ hn.hidden=!last; if(last) hn.innerHTML='<b>치료사 선생님 말씀</b> '+(last.goal?`오늘 목표 ${last.goal}걸음. `:'')+esc(last.memo||''); } }
+function tlRender(){ const L=tlPlans(), el=$('#tlNotes'); if(el) el.innerHTML=L.length?L.slice().reverse().map(x=>`<div class="tln"><small>${esc(fmtWhen(new Date(x.at).toISOString()))}</small>${x.goal?`<b>다음 목표 ${x.goal}걸음</b>`:''}${x.stage?`<b>단계: ${STAGE_NAME[x.stage]}</b>`:''}${x.bpm?`<b>박자: 1분에 ${x.bpm}걸음</b>`:''}${x.memo?`<p>${esc(x.memo)}</p>`:''}</div>`).join(''):'<p class="small">아직 받은 것이 없어요.</p>';
+  const hn=$('#homeNote'), last=L[L.length-1]; if(hn){ hn.hidden=!last; if(last) hn.innerHTML='<b>치료사 선생님 말씀</b> '+(last.goal?`오늘 목표 ${last.goal}걸음. `:'')+(last.stage?`${STAGE_NAME[last.stage]}. `:'')+(last.bpm?`1분에 ${last.bpm}걸음 박자. `:'')+esc(last.memo||''); } }
 function tlState(t,bad){ const el=$('#tlState'); el.innerHTML=t; el.style.color=bad?'var(--warn)':''; }
 async function tlStart(){
   if(TL.peer&&!TL.peer.destroyed) return; tlState('연결을 준비하고 있어요.');
@@ -2779,9 +2855,11 @@ async function tlStart(){
   p.on('open',()=>{ $('#tlOn').hidden=false; $('#btnTL').hidden=true; $('#tlCode').textContent=TL.code; $('#tlAddr').textContent=location.origin+location.pathname+'?newart&therapist'; tlState('치료사가 번호를 넣기를 기다리고 있어요. 이 화면을 켜 두세요.'); });
   p.on('connection',conn=>{
     conn.on('open',()=>{ TL.conns.push(conn); tlState('<b>치료사와 연결됐어요.</b> 기록을 보냈어요.'); try{ conn.send({type:'report',R:buildReport(14),goal:S.goal}); }catch(e){} });
-    conn.on('data',m=>{ if(!m||m.type!=='plan') return; const g=Number(m.goal), ok=g>=GOAL_MIN&&g<=GOAL_MAX, memo=String(m.memo||'').slice(0,300); if(!ok&&!memo) return;
-      const L=tlPlans(); L.push({at:Date.now(),goal:ok?g:null,memo}); try{ localStorage.setItem('riverstep:tplan',JSON.stringify(L.slice(-20))); }catch(e){}
-      if(ok) setGoal(g,![20,30,50,100].includes(g),true); tlRender(); notify('치료사가 목표와 메모를 보냈어요',ok?`다음 목표 ${g}걸음`:'메모를 확인해 보세요',true,4000); try{ conn.send({type:'ack'}); }catch(e){} });
+    conn.on('data',m=>{ if(!m||m.type!=='plan') return; const g=Number(m.goal), ok=g>=GOAL_MIN&&g<=GOAL_MAX, memo=String(m.memo||'').slice(0,300), stg=['sit','straight','turn'].includes(m.stage)?m.stage:null, bp=Number(m.bpm), okb=bp>=10&&bp<=80; if(!ok&&!memo&&!stg&&!okb) return;
+      if(stg){ if(window.MENU_E) window.MENU_E.setMode(stg); else { setSit(stg==='sit'); const cb=$(`#courseSeg [data-course="${stg==='turn'?'turn':'straight'}"]`); if(cb) cb.click(); } }
+      if(okb){ paceOn=true; bpm=bp; try{ localStorage.setItem('riverstep:pace','on'); localStorage.setItem('riverstep:bpm',String(bp)); }catch(e){} const pn=$('#paceNum'); if(pn) pn.textContent=bp; }
+      const L=tlPlans(); L.push({at:Date.now(),goal:ok?g:null,memo,stage:stg,bpm:okb?bp:null}); try{ localStorage.setItem('riverstep:tplan',JSON.stringify(L.slice(-20))); }catch(e){}
+      if(ok) setGoal(g,![20,30,50,100].includes(g),true); tlRender(); notify('치료사가 목표와 메모를 보냈어요',ok?`다음 목표 ${g}걸음`:stg?STAGE_NAME[stg]:okb?`1분에 ${bp}걸음 박자`:'메모를 확인해 보세요',true,4000); try{ conn.send({type:'ack'}); }catch(e){} });
     conn.on('close',()=>{ TL.conns=TL.conns.filter(c=>c!==conn); if(!TL.conns.length) tlState('치료사와의 연결이 끝났어요. 번호는 그대로 쓸 수 있어요.'); });
     conn.on('error',()=>{});
   });
@@ -2798,11 +2876,13 @@ function thPage(){
     <div id="thReport"></div>
     <div class="tlform" id="thForm" hidden><h2>환자에게 보내기</h2>
       <label class="field">다음 하루 목표 걸음 (${GOAL_MIN}~${GOAL_MAX}, 안 바꾸려면 비워 두기)<input id="thGoal" inputmode="numeric" maxlength="3"></label>
+      <div class="row"><label class="field">다음 단계<select id="thStage"><option value="">안 바꿈</option><option value="sit">1단계 앉았다 일어서기</option><option value="straight">2단계 제자리 걷기</option><option value="turn">3단계 방향 전환</option></select></label>
+        <label class="field">박자 (분속수, 10~80, 비워 두면 안 바꿈)<input id="thBpm" inputmode="numeric" maxlength="2"></label></div>
       <label class="field">메모<textarea id="thMemo" maxlength="300" rows="3" placeholder="예: 오른발을 조금 더 높이 들어 보세요."></textarea></label>
       <button class="btn go" id="thSend">환자 화면으로 보내기</button></div></div>`;
   $('#thGo').addEventListener('click',thConnect); $('#thCode').addEventListener('keydown',e=>{ if(e.key==='Enter') thConnect(); });
-  $('#thSend').addEventListener('click',()=>{ const g=Number($('#thGoal').value), memo=$('#thMemo').value.trim(); if(!(g>=GOAL_MIN&&g<=GOAL_MAX)&&!memo){ thState('목표 걸음이나 메모 중 하나는 넣어 주세요.',true); return; }
-    if(!TH.conn||!TH.conn.open){ thState('연결이 끊겼어요. 번호를 다시 넣어 연결해 주세요.',true); return; } try{ TH.conn.send({type:'plan',goal:g||null,memo}); thState('보내는 중이에요.'); }catch(e){ thState('보내지 못했어요.',true); } });
+  $('#thSend').addEventListener('click',()=>{ const g=Number($('#thGoal').value), memo=$('#thMemo').value.trim(), stage=$('#thStage').value, bp=Number($('#thBpm').value); if(!(g>=GOAL_MIN&&g<=GOAL_MAX)&&!memo&&!stage&&!(bp>=10&&bp<=80)){ thState('목표 걸음·단계·박자·메모 중 하나는 넣어 주세요.',true); return; }
+    if(!TH.conn||!TH.conn.open){ thState('연결이 끊겼어요. 번호를 다시 넣어 연결해 주세요.',true); return; } try{ TH.conn.send({type:'plan',goal:g||null,memo,stage:stage||null,bpm:(bp>=10&&bp<=80)?bp:null}); thState('보내는 중이에요.'); }catch(e){ thState('보내지 못했어요.',true); } });
 }
 async function thConnect(){
   const code=$('#thCode').value.trim(); if(!/^\d{4}$/.test(code)){ thState('번호 4자리를 넣어 주세요.',true); return; }
@@ -2985,7 +3065,7 @@ $('#btnFull').addEventListener('click',()=>{ const m=$('#tvMsg'); m.hidden=true;
 $('#btnSyncOn').addEventListener('click',startSync);
 $('#btnSyncOff').addEventListener('click',stopSync);
 $('#nick').addEventListener('change',()=>{ queuePush(); });
-$('#btnStart').addEventListener('click',()=>{ if(course==='turn'&&!$('#guardChk').checked){ notify('보호자 확인을 체크해 주세요','방향 전환 연습은 옆에 보호자가 있을 때만 해요'); $('#guardChk').focus(); return; } audio(); phraseI=0; if(musicMode==='song'&&!song.audio){ $('#songName').textContent='노래 파일을 먼저 골라 주세요. 지금은 걸음 소리만 나요.'; } stopReplay(); applyCourseGoal(); resetSession(phonesOn()?'phone':cuffs.some(c=>c.on)?'cuff':'keys'); show('game'); });
+$('#btnStart').addEventListener('click',()=>{ if(course==='turn'&&!(NEWART&&sitMode)&&!$('#guardChk').checked){ notify('보호자 확인을 체크해 주세요','방향 전환 연습은 옆에 보호자가 있을 때만 해요'); $('#guardChk').focus(); return; } audio(); phraseI=0; if(musicMode==='song'&&!song.audio){ $('#songName').textContent='노래 파일을 먼저 골라 주세요. 지금은 걸음 소리만 나요.'; } stopReplay(); applyCourseGoal(); resetSession(phonesOn()?'phone':cuffs.some(c=>c.on)?'cuff':'keys'); show('game'); });
 $('#btnPhone').addEventListener('click',openPhoneLink);
 $('#btnPairClose').addEventListener('click',()=>{ $('#pairModal').hidden=true; });
 $('#btnCuff').addEventListener('click',()=>{ audio(); connectCuff(); });
@@ -2999,6 +3079,10 @@ $('#csvFile').addEventListener('change',async e=>{
 $('#btnL').addEventListener('click',()=>{ audio(); step('L'); });
 $('#btnR').addEventListener('click',()=>{ audio(); step('R'); });
 $('#btnEnd').addEventListener('click',showResult);
+$('#btnStop').addEventListener('click',()=>showPause('dizzy'));
+$('#btnResume').addEventListener('click',()=>{ hidePause(); speak('좋아요. 천천히 이어서 해요.'); });
+$('#btnPauseEnd').addEventListener('click',()=>{ hidePause(); showResult(); });
+$('#btnSit').addEventListener('click',()=>step('L'));
 $('#btnSound').addEventListener('click',e=>{ soundOn=!soundOn; e.currentTarget.setAttribute('aria-pressed',soundOn); e.currentTarget.textContent=soundOn?'소리 끄기':'소리 켜기'; if(soundOn) audio(); else { try{ speechSynthesis.cancel(); }catch(err){} } });
 $$('#speedSeg button').forEach(b=>b.addEventListener('click',()=>{ if(!replay.active) return; replay.speed=Number(b.dataset.speed); $$('#speedSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b)); }));
 $('#btnPause').addEventListener('click',e=>{ if(!replay.active) return;
@@ -3046,7 +3130,7 @@ let last=performance.now();
 function drawMenuE(t){ const E=window.MENU_E, sel=E.mode(); E.n++;
   for(const o of E.cvs){ const on=o.mode===sel; if(!(o.dirty||(on?E.n%2===0:E.n%45===0))) continue; o.dirty=false;
     const D=Math.min(2,devicePixelRatio||1), vw=o.W/(o.H/300), tt=on?t:.6, st={t:tt, cam:BOTTLE_EVERY*STEP_PX-vw*.72, tx:.34, clarity:.35, phase:tt*2, moving:false, bottles:true, picked:0, goal:0, lifts:false, name:''};
-    try{ if(o.mode==='straight') drawScene(o.g,o.W,o.H,D,st);
+    try{ if(o.mode==='straight'||o.mode==='sit') drawScene(o.g,o.W,o.H,D,st);
       else if(o.mode==='turn'){ const ox=turtle.x, oh=TC.heading; turtle.x=STEP_PX*4.3; TC.heading=0; try{ drawTurnScene(o.g,o.W,o.H,D,st); }finally{ turtle.x=ox; TC.heading=oh; } }
       else drawSceneAR(o.g,o.W,o.H,D,st); }catch(e){ if(!o.err){ o.err=1; console.log('menuE',o.mode,e.message); } } } }
 function frame(now){
@@ -3165,7 +3249,7 @@ function startIntro(){
 // 옷장: 정해진 걸음 수가 되면 장식이 하나씩 열림. 한 번에 하나를 등딱지 위에 달 수 있음.
 const LV_STEPS=[0,30,80,150,250,400,600,850,1150,1500,1900,2400,3000,3700,4500];   // 한 번 걷기 ≈ 30걸음 기준: 첫날 레벨2, 일주일쯤 레벨5
 const WARDROBE=[{id:'ribbon',name:'빨간 리본',need:30,lv:2},{id:'flowers',name:'들꽃 화관',need:80,lv:3},{id:'lotus',name:'연잎 모자',need:150,lv:4},{id:'crown',name:'작은 왕관',need:250,lv:5}];
-function lifeSteps(){ let n=0; for(const d of Object.keys(LOG.days)) for(const k of Object.keys(LOG.days[d].sessions)){ const x=LOG.days[d].sessions[k]; if(!x.sample&&(S.screen!=='game'||+k!==S.sid)) n+=x.steps||0; } return n+(S.screen==='game'?S.steps:0); }
+function lifeSteps(){ let n=0; for(const d of Object.keys(LOG.days)) for(const k of Object.keys(LOG.days[d].sessions)){ const x=LOG.days[d].sessions[k]; if(!x.sample&&(S.screen!=='game'||+k!==S.sid)) n+=x.steps||0; } return n+(S.screen==='game'&&!S.sit?S.steps:0); }
 function levelOf(n){ let l=1; for(let i=1;i<LV_STEPS.length;i++) if(n>=LV_STEPS[i]) l=i+1; const next=LV_STEPS[l]??null; return {lv:l, cur:LV_STEPS[l-1], next}; }
 let wearing=null; try{ wearing=localStorage.getItem('riverstep:wear')||null; }catch(e){}
 function renderWardrobe(){
@@ -3227,22 +3311,29 @@ if(NEWART){ document.documentElement.classList.add('na'); { const th=params.get(
     if(document.documentElement.dataset.th==='e'){   // 후보 E(큰 카드 메뉴): 카드 그림은 새로 그린 그림이 아니라 실제 게임 화면을 작게 보여 줌
       const noCam=IN_APP||$('#bgSeg').hidden, card=(m,t,sub,cls)=>`<button type="button" class="mcard" data-mode="${m}" aria-pressed="false"><span class="mpic${cls||''}"><canvas></canvas></span><b>${t}</b><small>${sub}</small><i>✓ 선택됨</i></button>`;
       const M=document.createElement('section'); M.className='menuE';
-      M.innerHTML=`<h1 class="mq">오늘은 어떻게 걸을까요?</h1><div class="mcards${noCam?' two':''}" role="group" aria-label="걷는 방법">${card('straight','곧게 걷기','하천을 따라 앞으로 걸어요')}${card('turn','방향 전환 연습','굽은 물길을 따라 돌아요 · 보호자와 함께')}${noCam?'':card('ar','카메라로 걷기','카메라에 비친 내 방에 하천이 흘러요',' mar')}</div>
+      M.innerHTML=`<h1 class="mq">오늘은 어떻게 걸을까요?</h1><p class="mtgt">혼자 설 수 있는 분을 위한 운동이에요. 처음이라면 1단계부터, 쉬워지면 다음 단계로 가요.</p>
+        <div class="mcards${noCam?'':' four'}" role="group" aria-label="운동 단계">${card('sit','1단계 앉았다 일어서기','의자에서 천천히 일어서요')}${card('straight','2단계 제자리 걷기','하천을 따라 앞으로 걸어요')}${card('turn','3단계 방향 전환','굽은 물길을 따라 돌아요 · 보호자와 함께')}${noCam?'':card('ar','카메라로 걷기','2단계를 내 방 화면 위에서',' mar')}</div>
+        <div class="msafe" role="group" aria-label="시작 전 안전 확인"><span class="msk">시작 전 확인</span><label><input type="checkbox" class="msc"><span>손잡이·벽·워커 옆에 섰어요</span></label><label><input type="checkbox" class="msc"><span>바닥에 걸리는 물건을 치웠어요</span></label></div>
         <label class="mguard" id="mGuard" hidden><input type="checkbox" id="guardChkE"><span>보호자가 옆에 있고, 주변이 넓고 걸리는 물건이 없어요 <small>(체크해야 시작할 수 있어요)</small></span></label>
         <div class="mbar"><div class="mgoal"><span class="hgl">걸음 수</span><div class="mchips" id="mChips"></div></div></div>`;
       intro.insertBefore(M,intro.firstChild); M.querySelector('.mbar').appendChild($('#btnStart')); if(saf) M.appendChild(saf);
       $('#courseSeg').closest('.stepno').hidden=true;
-      const PS=[20,30,50,100], mode=()=>course==='turn'?'turn':((bgPref==='cam'&&!noCam)?'ar':'straight');
-      const upM=()=>{ const m=mode(); M.querySelectorAll('.mcard').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.mode===m))); $('#mGuard').hidden=m!=='turn'; { const ch=$('#courseHelp'); if(ch) ch.textContent=turnHelp(); } $('#guardChkE').checked=$('#guardChk').checked;
-        const html=PS.concat(PS.includes(S.goal)?[]:[S.goal]).sort((a,b)=>a-b).map(n=>`<button type="button" class="mchip" data-n="${n}" aria-pressed="${n===S.goal}" aria-label="${n}걸음">${n}</button>`).join(''); const mc=$('#mChips'); if(mc.dataset.h!==html){ mc.dataset.h=html; mc.innerHTML=html; } };
-      const setMode=m=>{ const cb=$(`#courseSeg [data-course="${m==='turn'?'turn':'straight'}"]`); if(cb) cb.click(); if(!noCam){ const bb=$(`#bgSeg [data-bg="${m==='ar'?'cam':'art'}"]`); if(bb) bb.click(); } upM(); };
-      M.addEventListener('click',e=>{ const c=e.target.closest('.mcard'); if(c){ setMode(c.dataset.mode); return; } const ch=e.target.closest('.mchip'); if(ch){ const n=+ch.dataset.n; setGoal(n,!PS.includes(n),true); upM(); const nb=M.querySelector(`.mchip[data-n="${n}"]`); if(nb) nb.focus(); } });
+      const PS=[20,30,50,100], SPS=[5,10,15,20], mode=()=>sitMode?'sit':course==='turn'?'turn':((bgPref==='cam'&&!noCam)?'ar':'straight');
+      const upM=()=>{ const m=mode(); M.querySelectorAll('.mcard').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.mode===m))); $('#mGuard').hidden=m!=='turn'; if(m==='sit'&&course==='turn'){ const cb=$('#courseSeg [data-course="straight"]'); if(cb) cb.click(); } { const ch=$('#courseHelp'); if(ch) ch.textContent=turnHelp(); } $('#guardChkE').checked=$('#guardChk').checked;
+        const html=m==='sit'?SPS.map(n=>`<button type="button" class="mchip" data-r="${n}" aria-pressed="${n===sitGoal}" aria-label="${n}번">${n}</button>`).join('')+'<b class="mfix">번</b>':PS.concat(PS.includes(S.goal)?[]:[S.goal]).sort((a,b)=>a-b).map(n=>`<button type="button" class="mchip" data-n="${n}" aria-pressed="${n===S.goal}" aria-label="${n}걸음">${n}</button>`).join('');
+        { const hl=M.querySelector('.mgoal .hgl'); if(hl) hl.textContent=m==='sit'?'일어서기':'걸음 수'; }
+        const rec=recStage(); M.querySelectorAll('.mcard').forEach(c=>c.classList.toggle('rec',c.dataset.mode===rec)); const mc=$('#mChips'); if(mc.dataset.h!==html){ mc.dataset.h=html; mc.innerHTML=html; } };
+      const recStage=()=>{ const best={}; for(const d of Object.values(LOG.days)) for(const x of Object.values(d.sessions||{})) if(x.mode&&x.score!=null&&!x.sample) best[x.mode]=Math.max(best[x.mode]||0,x.score); return ['sit','straight','turn'].find(k=>(best[k]||0)<80)||'turn'; };
+      const setMode=m=>{ setSit(m==='sit'); const cb=$(`#courseSeg [data-course="${m==='turn'?'turn':'straight'}"]`); if(cb) cb.click(); if(!noCam){ const bb=$(`#bgSeg [data-bg="${m==='ar'?'cam':'art'}"]`); if(bb) bb.click(); } upM(); };
+      M.addEventListener('click',e=>{ const c=e.target.closest('.mcard'); if(c){ setMode(c.dataset.mode); return; } const ch=e.target.closest('.mchip'); if(ch&&ch.dataset.r){ sitGoal=+ch.dataset.r; try{ localStorage.setItem('riverstep:sitgoal',String(sitGoal)); }catch(e){} upM(); const nb=M.querySelector(`.mchip[data-r="${sitGoal}"]`); if(nb) nb.focus(); return; } if(ch){ const n=+ch.dataset.n; setGoal(n,!PS.includes(n),true); upM(); const nb=M.querySelector(`.mchip[data-n="${n}"]`); if(nb) nb.focus(); } });
       $('#guardChkE').addEventListener('change',e=>{ const g=$('#guardChk'); g.checked=e.target.checked; g.dispatchEvent(new Event('change',{bubbles:true})); });
-      $('#btnStart').addEventListener('click',()=>{ if(course==='turn'&&!$('#guardChk').checked) setTimeout(()=>$('#guardChkE').focus(),0); });
+      $('#btnStart').addEventListener('click',e=>{ const un=[...M.querySelectorAll('.msc')].find(c=>!c.checked); if(un){ e.stopImmediatePropagation(); notify('시작 전 확인을 체크해 주세요','넘어지지 않도록 손잡이 옆에 서고, 바닥을 치워 주세요'); M.querySelector('.msafe').classList.add('need'); un.focus(); return; }
+        if(course==='turn'&&!sitMode&&!$('#guardChk').checked) setTimeout(()=>$('#guardChkE').focus(),0); },true);
+      M.addEventListener('change',e=>{ if(e.target.classList.contains('msc')&&[...M.querySelectorAll('.msc')].every(c=>c.checked)) M.querySelector('.msafe').classList.remove('need'); });
       const cvs=[...M.querySelectorAll('canvas')].map(c=>({c,g:c.getContext('2d'),W:1,H:1,dirty:true,mode:c.closest('.mcard').dataset.mode}));
       const rs=()=>cvs.forEach(o=>{ const r=o.c.getBoundingClientRect(), D=Math.min(2,devicePixelRatio||1); o.W=Math.max(1,r.width); o.H=Math.max(1,r.height); o.c.width=Math.round(o.W*D); o.c.height=Math.round(o.H*D); o.dirty=true; });
       new ResizeObserver(rs).observe(M.querySelector('.mcards'));
-      window.MENU_E={cvs,n:0,mode}; setTimeout(()=>{ upM(); document.addEventListener('click',()=>setTimeout(upM,0)); document.addEventListener('input',()=>setTimeout(upM,0)); },0);
+      window.MENU_E={cvs,n:0,mode,setMode}; setTimeout(()=>{ upM(); document.addEventListener('click',()=>setTimeout(upM,0)); document.addEventListener('input',()=>setTimeout(upM,0)); },0);
     }
     if(document.documentElement.dataset.th==='d'){   // 후보 D(납작한 타이틀 화면): 그림 아래 한 줄에 목표 걸음 − + 와 시작만
       const hg=document.createElement('div'); hg.className='hgoal'; hg.innerHTML='<span class="hgl">오늘 목표</span><button type="button" class="hgb" id="hgMinus" aria-label="목표 걸음 줄이기">−</button><b id="hgNum"></b><button type="button" class="hgb" id="hgPlus" aria-label="목표 걸음 늘리기">+</button>'; st.insertBefore(hg,$('#btnStart'));
