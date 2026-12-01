@@ -480,6 +480,22 @@ html.na .controls .stopbtn{display:flex;align-items:center;justify-content:cente
 .tlform select{font:600 19px var(--font);padding:8px 10px;border:2px solid var(--edge);border-radius:12px;background:var(--card);color:var(--text)}
 @media (max-width:1100px){.mcards.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){.mcards.four{grid-template-columns:minmax(0,1fr)}}
+/* 날씨 점수 */
+.rscore .rs-sky{width:72px;height:72px;flex:none;align-self:center}.rscore .rs-sky svg{width:100%;height:100%}
+/* 지도 배경: 바닥에 눕힌 지도(위쪽이 앞) */
+.mapbg{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#cfe0e6,#e9e4d6 40%);perspective:700px;perspective-origin:50% 20%}
+.maptilt{position:absolute;inset:0;transform:rotateX(58deg);transform-origin:50% 100%}
+.mapplane{position:absolute;left:50%;top:100%;width:0;height:0}
+.mapplane img{position:absolute;width:256px;height:256px;max-width:none;user-select:none}
+.mapbg::after{content:'';position:absolute;left:0;right:0;top:0;height:42%;background:linear-gradient(180deg,#d8e6ea 35%,rgba(216,230,234,0));pointer-events:none}
+.mapcredit{position:absolute;left:10px;bottom:6px;margin:0;z-index:3;font:600 13px var(--font);background:rgba(255,255,255,.8);padding:2px 8px;border-radius:6px;color:#333}
+.stage.mapmode #river{position:relative;z-index:2}
+.mmap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--card);border:1.5px solid var(--soft);border-radius:18px;padding:12px 18px}
+.mmap[hidden]{display:none}
+.mmchk{display:flex;align-items:center;gap:10px;font:700 clamp(17px,1.4vw,21px)/1.3 var(--font);cursor:pointer}
+.mmchk input{width:32px;height:32px;accent-color:var(--pick)}
+.mmap select{font:700 19px var(--font);padding:8px 12px;border:2px solid var(--edge);border-radius:12px;background:var(--card);color:var(--text)}
+.mmap small{font:500 15px var(--font);color:var(--text-2)}
 html.na:not([data-mood="dawn"]) .guide{background:var(--card);color:var(--text);border:2px solid var(--pick)}
 html.na #paceNumRow .gstep{min-width:60px;min-height:60px;font-size:34px;border:1.5px solid var(--edge)}
 html.na #paceNum{display:flex;align-items:center;justify-content:center;width:3.4em;min-height:60px;font-size:36px;line-height:1;border:1.5px solid var(--edge)}
@@ -1035,6 +1051,7 @@ html.tv :focus-visible{outline-width:8px;outline-offset:4px}
   </header>
   <div class="stage">
     <video id="cam" playsinline muted hidden></video>
+    <div class="mapbg" id="mapBg" hidden aria-hidden="true"><div class="maptilt"><div class="mapplane" id="mapPlane"></div></div></div><p class="mapcredit" id="mapCredit" hidden>지도 © OpenStreetMap 기여자</p>
     <canvas id="river" aria-label="남생이가 하천을 따라 헤엄치며 쓰레기를 줍는 화면"></canvas>
     <div class="pacefoot l" id="paceL" hidden aria-hidden="true"><canvas width="120" height="120"></canvas><b>왼발</b></div>
     <div class="pacefoot r" id="paceR" hidden aria-hidden="true"><canvas width="120" height="120"></canvas><b>오른발</b></div>
@@ -1084,7 +1101,7 @@ html.tv :focus-visible{outline-width:8px;outline-offset:4px}
   <div class="result-in">
     <p class="done-tag" id="rTag">목표 달성</p>
     <h2 id="rTitle"></h2>
-    <div class="rscore" id="rScore" hidden><span class="rs-k">오늘 점수</span><span class="rs-v" id="rScoreV">0</span><span class="rs-u">점</span><span class="rs-w" id="rScoreW"></span></div>
+    <div class="rscore" id="rScore" hidden><span class="rs-sky" id="rSky"></span><span class="rs-k" id="rSkyW">오늘 점수</span><span class="rs-v" id="rScoreV">0</span><span class="rs-u">점</span><span class="rs-w" id="rScoreW"></span></div>
     <p class="lede" id="rLede"></p>
     <div class="tiles" id="rTiles"></div>
     <div class="box">
@@ -1939,7 +1956,29 @@ function drawScene(g,W,H,dpr,st){
 // ── 웹캠 거울형 AR ──────────────────────────────────
 // 카메라 영상은 화면에만 띄우고 저장·전송하지 않음. 그 위 아래쪽에만 반투명 하천 띠를 그림
 const cam={stream:null,on:false};
+// 시안: '카메라로 걷기'에서 지도를 고르면 카메라 대신 실제 지도 위를 걸어감(지도 = OpenStreetMap, 위가 앞쪽)
+const MAP_PLACES={gapcheon:{name:'대전 갑천',lat:36.3727,lon:127.3880},hangang:{name:'서울 한강',lat:37.5268,lon:126.9340},jeju:{name:'제주 올레길',lat:33.4580,lon:126.9420},seine:{name:'파리 센강',lat:48.8606,lon:2.3376},central:{name:'뉴욕 센트럴파크',lat:40.7740,lon:-73.9710},here:{name:'우리 집 근처',lat:null,lon:null}};
+const MAP={on:false,z:17,cx:0,cy:0,fx:0,fy:0,rows:new Set(),px:7};
+let mapPref=''; try{ mapPref=NEWART?(localStorage.getItem('riverstep:map')||''):''; }catch(e){}
+function setMapPref(v){ mapPref=v||''; try{ localStorage.setItem('riverstep:map',mapPref); }catch(e){} }
+function lonLatTile(lon,lat,z){ const n=2**z, x=(lon+180)/360*n, r=lat*Math.PI/180, y=(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n; return [x,y]; }
+function mapRow(r){ if(MAP.rows.has(r)) return; MAP.rows.add(r); const P=$('#mapPlane'), n=2**MAP.z;
+  for(let dx=-4;dx<=4;dx++){ const x=((MAP.cx+dx)%n+n)%n, im=new Image(); im.alt=''; im.decoding='async'; im.referrerPolicy='strict-origin-when-cross-origin';
+    im.src=`https://tile.openstreetmap.org/${MAP.z}/${x}/${r}.png`; im.style.left=((dx+4)*256)+'px'; im.style.top=((r-(MAP.cy-40))*256)+'px'; P.appendChild(im); } }
+async function startMap(){
+  const pl=MAP_PLACES[mapPref]||MAP_PLACES.gapcheon; let lat=pl.lat, lon=pl.lon;
+  if(mapPref==='here'){ try{ const pos=await new Promise((ok,no)=>navigator.geolocation.getCurrentPosition(ok,no,{timeout:8000,maximumAge:600000})); lat=pos.coords.latitude; lon=pos.coords.longitude; }catch(e){ notify('위치를 알 수 없어요','대전 갑천 지도로 보여 드릴게요',false,4500); lat=MAP_PLACES.gapcheon.lat; lon=MAP_PLACES.gapcheon.lon; } }   /* 위치는 지도 위치를 정하는 데만 쓰고 저장·전송하지 않음 */
+  if(S.screen!=='game') return;
+  const [x,y]=lonLatTile(lon,lat,MAP.z); MAP.cx=Math.floor(x); MAP.cy=Math.floor(y); MAP.fx=x-MAP.cx; MAP.fy=y-MAP.cy; MAP.rows=new Set(); $('#mapPlane').innerHTML='';
+  for(let r=MAP.cy-6;r<=MAP.cy+2;r++) mapRow(r);
+  MAP.on=true; $('#mapBg').hidden=false; $('#mapCredit').hidden=false; cam.on=true; $('.stage').classList.add('ar','mapmode');
+  notify(`${pl.name} 지도 위를 걸어요`,'걸을수록 지도 위쪽(북쪽)으로 나아가요',true,4500); }
+function stopMap(){ MAP.on=false; const b=$('#mapBg'); if(b){ b.hidden=true; $('#mapCredit').hidden=true; } $('.stage').classList.remove('mapmode'); }
+function updateMap(){ if(!MAP.on) return; const go=turtle.x/STEP_PX*MAP.px, rowNow=MAP.cy-Math.floor(go/256);   /* 1걸음 = 지도 7픽셀(실제 거리 비율 아님) */
+  for(let r=rowNow-6;r<=rowNow+1;r++) mapRow(r);
+  const ox=-(4*256+MAP.fx*256), oy=-((40+MAP.fy)*256)+go; $('#mapPlane').style.transform=`translate(${ox}px,${oy}px)`; }
 async function startCam(){
+  if(NEWART&&bgPref==='cam'&&mapPref&&!cam.on){ startMap(); return; }
   if(bgPref!=='cam'||cam.on) return;
   const v=$('#cam');
   try{
@@ -1950,7 +1989,7 @@ async function startCam(){
     v.hidden=false; $('#camNote').hidden=false; cam.on=true; $('.stage').classList.add('ar');
   }catch(e){ stopCam(); notify('카메라를 쓸 수 없어요','그림 하천으로 보여 드릴게요. 미리보기 페이지에서는 카메라가 막혀 있어요.',false,4500); }
 }
-function stopCam(){ if(cam.stream){ cam.stream.getTracks().forEach(t=>t.stop()); cam.stream=null; } cam.on=false; $('.stage').classList.remove('ar'); const v=$('#cam'); v.srcObject=null; v.hidden=true; $('#camNote').hidden=true; }
+function stopCam(){ stopMap(); if(cam.stream){ cam.stream.getTracks().forEach(t=>t.stop()); cam.stream=null; } cam.on=false; $('.stage').classList.remove('ar'); const v=$('#cam'); v.srcObject=null; v.hidden=true; $('#camNote').hidden=true; }
 // ── 웹캠 AR: 화면 오른쪽에 앞으로 뻗은 물길, 거북이는 사람과 같은 방향(화면 안쪽)으로 헤엄침 ──
 function drawNamTop(g,x,y,s,phase,P){ // 남생이 뒷모습
   const sw=Math.sin(phase);
@@ -2105,6 +2144,9 @@ function dayScore(){ let got=0, max=0; got+=50*Math.min(1,S.steps/Math.max(1,S.g
   const r=rhythmScore(); if(r!=null){ got+=30*r/100; max+=30; }
   if(!S.sit){ const cL=cycle('L'), cR=cycle('R'); if(cL!=null&&cR!=null){ const q=Math.min(cL,cR)/Math.max(cL,cR); got+=20*Math.max(0,Math.min(1,(q-.8)/.18)); max+=20; } }
   return Math.round(got/max*100); }
+function scoreSky(n){ return n>=80?'sun':n>=50?'cloud':'rain'; }
+const SKY_WORD={sun:'화창해요',cloud:'조금 흐려요',rain:'비가 왔어요'};
+const SKY_SVG={sun:'<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#e0a21c" stroke-width="4" stroke-linecap="round"><path d="M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6M46 46l6 6M12 52l6-6M46 18l6-6"/></g><circle cx="32" cy="32" r="13" fill="#f6c64a" stroke="#e0a21c" stroke-width="3"/></svg>',cloud:'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="22" cy="22" r="10" fill="#f6c64a" stroke="#e0a21c" stroke-width="3"/><path d="M18 50h30a10 10 0 0 0 0-20 14 14 0 0 0-26 2 9 9 0 0 0-4 18z" fill="#e6ebee" stroke="#8d9aa2" stroke-width="3"/></svg>',rain:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 38h32a10 10 0 0 0 0-20 14 14 0 0 0-26 2 9 9 0 0 0-6 18z" fill="#cfd8de" stroke="#7d8b94" stroke-width="3"/><g stroke="#4f8fb6" stroke-width="4" stroke-linecap="round"><path d="M22 46l-3 8M33 46l-3 8M44 46l-3 8"/></g></svg>'};
 function scoreWord(n){ return n>=90?'아주 잘하셨어요':n>=70?'잘하셨어요':n>=50?'좋아요, 조금씩 늘려 봐요':'오늘도 해낸 것만으로 충분해요'; }
 function courseSteps(){ return TURN_COURSE.reduce((a,c)=>a+c.n,0); }
 function segRanges(){ let k=0; return TURN_COURSE.map(c=>{ const r={...c,k0:k,k1:k+c.n}; k+=c.n; return r; }); }
@@ -2681,7 +2723,7 @@ function showResult(){
   $('#rTiles').innerHTML= tile('걸음 수',S.steps,'걸음',S.est?`그중 ${S.est}걸음은 반대 발 추정`:`목표 ${S.goal}걸음`)+
     tile('운동 시간',fmtKo(S.activeSec),'','30초 넘게 멈춘 시간은 빼고 셈')+
     tile('평균 보행 주기',avg!=null?avg.toFixed(2):'—',avg!=null?'초':'','같은 발이 다시 닿기까지')+ tile('주운 쓰레기',S.bottles,'개',Object.keys(ITEM).filter(k=>S.kinds[k]).map(k=>`${ITEM[k].name} ${S.kinds[k]}`).join(' · '));
-  if(NEWART){ const sc=dayScore(), rs=rhythmScore(); $('#rScore').hidden=false; $('#rScoreV').textContent=sc; $('#rScoreW').textContent=scoreWord(sc);
+  if(NEWART){ const sc=dayScore(), rs=rhythmScore(); $('#rScore').hidden=false; $('#rScoreV').textContent=sc; $('#rScoreW').textContent=scoreWord(sc); { const k=scoreSky(sc); $('#rSky').innerHTML=SKY_SVG[k]; $('#rSkyW').textContent='오늘 하천 날씨 · '+SKY_WORD[k]; }
     if(rs!=null) $('#rTiles').insertAdjacentHTML('beforeend',tile('박자 고르기',rs,'점','걸음 간격이 고를수록 높아요 · 균형 참고용'));
     if(S.sit){ $('#rTitle').textContent=`오늘 ${S.steps}번 일어섰어요`; $('#rLede').textContent=S.steps>=S.goal?`목표 ${S.goal}번을 해냈어요. 다리 힘이 붙으면 2단계 제자리 걷기로 넘어가요.`:`목표 ${S.goal}번 중 ${S.steps}번 했어요. 다음에 이어서 해요.`;
       $('#rTiles').innerHTML=tile('일어서기',S.steps,'번',`목표 ${S.goal}번`)+tile('운동 시간',fmtKo(S.activeSec),'','30초 넘게 멈춘 시간은 빼고 셈')+(rs!=null?tile('박자 고르기',rs,'점','일어서는 간격이 고를수록 높아요'):''); } }
@@ -2831,7 +2873,7 @@ function reportHTML2(R){
   if(n){ h+='<div style="overflow-x:auto"><table><thead><tr><th>날짜</th><th>요일</th><th>시작</th><th>운동 시간</th><th>걸음</th><th>왼 · 오</th><th>좌우 차이</th><th>속도(보/분)</th><th>보행 주기 왼/오(초)</th><th>점수</th><th>단계</th><th>목표</th></tr></thead><tbody>';
     dl.forEach(d=>{ const r=by[d]; if(!r){ if(N<=14) h+=`<tr class="off"><td>${md(d)}</td><td>${wk(d)}</td><td colspan="9">—</td><td><mark class="m0">미실시</mark></td></tr>`; return; }
       const v=diff(r), st=r[10]!=null?`${Math.floor(r[10]/60)}:${String(r[10]%60).padStart(2,'0')}`:'—', w=worst&&worst.d===d&&dfs.length>2&&v>15;
-      h+=`<tr${w?' class="hl"':''}><td>${md(d)}${r[6]?' (예시)':''}</td><td>${wk(d)}</td><td>${st}</td><td>${fmtKo(r[2])}</td><td>${r[1]}</td><td>${r[7]??'—'} · ${r[8]??'—'}</td><td${v!=null?` class="${v<=10?'sg':v<=20?'sy':'sr'}"`:''}>${v!=null?v.toFixed(1)+'%':'—'}</td><td>${r[2]>=60?Math.round(r[1]/(r[2]/60)):'—'}</td><td>${r[3]??'—'} / ${r[4]??'—'}</td><td>${r[11]??'—'}</td><td>${(r[13]||'').replace('sit','일어서기'+(r[12]?` ${r[12]}번`:'')).replace('straight','제자리').replace('turn','방향 전환')||'—'}</td><td>${r[9]==null?'—':r[9]?'<mark class="m1">달성</mark>':'<mark class="m2">미달</mark>'}</td></tr>`; });
+      h+=`<tr${w?' class="hl"':''}><td>${md(d)}${r[6]?' (예시)':''}</td><td>${wk(d)}</td><td>${st}</td><td>${fmtKo(r[2])}</td><td>${r[1]}</td><td>${r[7]??'—'} · ${r[8]??'—'}</td><td${v!=null?` class="${v<=10?'sg':v<=20?'sy':'sr'}"`:''}>${v!=null?v.toFixed(1)+'%':'—'}</td><td>${r[2]>=60?Math.round(r[1]/(r[2]/60)):'—'}</td><td>${r[3]??'—'} / ${r[4]??'—'}</td><td>${r[11]!=null?r[11]+' ('+SKY_WORD[scoreSky(r[11])]+')':'—'}</td><td>${(r[13]||'').replace('sit','일어서기'+(r[12]?` ${r[12]}번`:'')).replace('straight','제자리').replace('turn','방향 전환')||'—'}</td><td>${r[9]==null?'—':r[9]?'<mark class="m1">달성</mark>':'<mark class="m2">미달</mark>'}</td></tr>`; });
     h+='</tbody></table></div>'; } else h+='<p class="rpe">이 기간에는 기록이 없어요.</p>';
   // 자동 관찰
   const ob=[]; if(worst&&dfs.length>2&&worst.v>15) ob.push(['확인 필요',`${md(worst.d)}(${wk(worst.d)}) 좌우 걸음 차이가 ${worst.v.toFixed(1)}%로 이 기간에 가장 컸습니다.`,1]);
@@ -3138,7 +3180,7 @@ function frame(now){
   if(S.screen==='game'){
     updateReplay(dt); updateGame(dt); updateSong(dt);
     const st={t, cam:turtle.x-turtleX(), tx:.3, clarity:clarityShown, phase:turtle.phase, moving:Math.abs(turtle.target-turtle.x)>1, bottles:true, picked:S.bottles, goal:S.goal, lifts:true, name:tname()};
-    if(TC.active) drawTurnScene(ctx,Wr,Hr,DPR,st); else if(cam.on) drawSceneAR(ctx,Wr,Hr,DPR,st); else drawScene(ctx,Wr,Hr,DPR,st);
+    updateMap(); if(TC.active) drawTurnScene(ctx,Wr,Hr,DPR,st); else if(cam.on) drawSceneAR(ctx,Wr,Hr,DPR,st); else drawScene(ctx,Wr,Hr,DPR,st);
     updateNextCue();
   } else if(S.screen==='site' && !$('#v-walk').hidden){
     if(window.MENU_E){ drawMenuE(t); } else {
@@ -3313,13 +3355,14 @@ if(NEWART){ document.documentElement.classList.add('na'); { const th=params.get(
       const M=document.createElement('section'); M.className='menuE';
       M.innerHTML=`<h1 class="mq">오늘은 어떻게 걸을까요?</h1><p class="mtgt">혼자 설 수 있는 분을 위한 운동이에요. 처음이라면 1단계부터, 쉬워지면 다음 단계로 가요.</p>
         <div class="mcards${noCam?'':' four'}" role="group" aria-label="운동 단계">${card('sit','1단계 앉았다 일어서기','의자에서 천천히 일어서요')}${card('straight','2단계 제자리 걷기','하천을 따라 앞으로 걸어요')}${card('turn','3단계 방향 전환','굽은 물길을 따라 돌아요 · 보호자와 함께')}${noCam?'':card('ar','카메라로 걷기','2단계를 내 방 화면 위에서',' mar')}</div>
+        <div class="mmap" id="mMap" hidden><label class="mmchk"><input type="checkbox" id="mapChk"><span>카메라 대신 <b>지도 위</b>를 걸어요</span></label><select id="mapSel" aria-label="걸을 곳">${Object.entries(MAP_PLACES).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join('')}</select><small>지도: OpenStreetMap · 위치는 지도를 고르는 데만 써요</small></div>
         <div class="msafe" role="group" aria-label="시작 전 안전 확인"><span class="msk">시작 전 확인</span><label><input type="checkbox" class="msc"><span>손잡이·벽·워커 옆에 섰어요</span></label><label><input type="checkbox" class="msc"><span>바닥에 걸리는 물건을 치웠어요</span></label></div>
         <label class="mguard" id="mGuard" hidden><input type="checkbox" id="guardChkE"><span>보호자가 옆에 있고, 주변이 넓고 걸리는 물건이 없어요 <small>(체크해야 시작할 수 있어요)</small></span></label>
         <div class="mbar"><div class="mgoal"><span class="hgl">걸음 수</span><div class="mchips" id="mChips"></div></div></div>`;
       intro.insertBefore(M,intro.firstChild); M.querySelector('.mbar').appendChild($('#btnStart')); if(saf) M.appendChild(saf);
       $('#courseSeg').closest('.stepno').hidden=true;
       const PS=[20,30,50,100], SPS=[5,10,15,20], mode=()=>sitMode?'sit':course==='turn'?'turn':((bgPref==='cam'&&!noCam)?'ar':'straight');
-      const upM=()=>{ const m=mode(); M.querySelectorAll('.mcard').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.mode===m))); $('#mGuard').hidden=m!=='turn'; if(m==='sit'&&course==='turn'){ const cb=$('#courseSeg [data-course="straight"]'); if(cb) cb.click(); } { const ch=$('#courseHelp'); if(ch) ch.textContent=turnHelp(); } $('#guardChkE').checked=$('#guardChk').checked;
+      const upM=()=>{ const m=mode(); M.querySelectorAll('.mcard').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.mode===m))); $('#mGuard').hidden=m!=='turn'; $('#mMap').hidden=m!=='ar'; $('#mapChk').checked=!!mapPref; $('#mapSel').disabled=!mapPref; if(mapPref) $('#mapSel').value=mapPref; if(m==='sit'&&course==='turn'){ const cb=$('#courseSeg [data-course="straight"]'); if(cb) cb.click(); } { const ch=$('#courseHelp'); if(ch) ch.textContent=turnHelp(); } $('#guardChkE').checked=$('#guardChk').checked;
         const html=m==='sit'?SPS.map(n=>`<button type="button" class="mchip" data-r="${n}" aria-pressed="${n===sitGoal}" aria-label="${n}번">${n}</button>`).join('')+'<b class="mfix">번</b>':PS.concat(PS.includes(S.goal)?[]:[S.goal]).sort((a,b)=>a-b).map(n=>`<button type="button" class="mchip" data-n="${n}" aria-pressed="${n===S.goal}" aria-label="${n}걸음">${n}</button>`).join('');
         { const hl=M.querySelector('.mgoal .hgl'); if(hl) hl.textContent=m==='sit'?'일어서기':'걸음 수'; }
         const rec=recStage(); M.querySelectorAll('.mcard').forEach(c=>c.classList.toggle('rec',c.dataset.mode===rec)); const mc=$('#mChips'); if(mc.dataset.h!==html){ mc.dataset.h=html; mc.innerHTML=html; } };
@@ -3329,7 +3372,7 @@ if(NEWART){ document.documentElement.classList.add('na'); { const th=params.get(
       $('#guardChkE').addEventListener('change',e=>{ const g=$('#guardChk'); g.checked=e.target.checked; g.dispatchEvent(new Event('change',{bubbles:true})); });
       $('#btnStart').addEventListener('click',e=>{ const un=[...M.querySelectorAll('.msc')].find(c=>!c.checked); if(un){ e.stopImmediatePropagation(); notify('시작 전 확인을 체크해 주세요','넘어지지 않도록 손잡이 옆에 서고, 바닥을 치워 주세요'); M.querySelector('.msafe').classList.add('need'); un.focus(); return; }
         if(course==='turn'&&!sitMode&&!$('#guardChk').checked) setTimeout(()=>$('#guardChkE').focus(),0); },true);
-      M.addEventListener('change',e=>{ if(e.target.classList.contains('msc')&&[...M.querySelectorAll('.msc')].every(c=>c.checked)) M.querySelector('.msafe').classList.remove('need'); });
+      M.addEventListener('change',e=>{ if(e.target.id==='mapChk') setMapPref(e.target.checked?$('#mapSel').value:''); if(e.target.id==='mapSel'&&$('#mapChk').checked) setMapPref(e.target.value); if(e.target.id==='mapChk'||e.target.id==='mapSel') upM(); if(e.target.classList.contains('msc')&&[...M.querySelectorAll('.msc')].every(c=>c.checked)) M.querySelector('.msafe').classList.remove('need'); });
       const cvs=[...M.querySelectorAll('canvas')].map(c=>({c,g:c.getContext('2d'),W:1,H:1,dirty:true,mode:c.closest('.mcard').dataset.mode}));
       const rs=()=>cvs.forEach(o=>{ const r=o.c.getBoundingClientRect(), D=Math.min(2,devicePixelRatio||1); o.W=Math.max(1,r.width); o.H=Math.max(1,r.height); o.c.width=Math.round(o.W*D); o.c.height=Math.round(o.H*D); o.dirty=true; });
       new ResizeObserver(rs).observe(M.querySelector('.mcards'));
